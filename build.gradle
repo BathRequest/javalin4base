@@ -1,0 +1,43 @@
+plugins {
+    id 'java'
+    id 'com.github.johnrengelman.shadow' version '7.1.2'
+}
+
+java{
+    targetCompatibility = JavaVersion.VERSION_1_8
+    sourceCompatibility = JavaVersion.VERSION_1_8
+}
+
+group = 'com.bathrequest'
+version = '0.1'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    annotationProcessor 'com.google.dagger:dagger-compiler:2.44'
+
+    implementation("io.javalin:javalin:4.6.8")
+    implementation 'ch.qos.logback:logback-classic:1.2.12'
+    implementation 'com.google.dagger:dagger:2.44'
+
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+}
+
+shadowJar {
+    archiveBaseName.set('javalin4-java8')
+    archiveVersion.set('0.1.0')
+
+    manifest {
+        attributes 'Main-Class': 'com.bathrequest.Main'
+    }
+
+}
